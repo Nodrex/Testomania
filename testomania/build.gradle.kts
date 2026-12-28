@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -7,6 +9,14 @@ plugins {
     alias(libs.plugins.google.services)
     alias(libs.plugins.crashlytics)
 }
+
+// QuizAPI key comes from the QUIZ_API_KEY environment variable (CI) or local.properties (local).
+// It is never committed. Without it the app builds, but tech categories get HTTP 401.
+val quizApiKey: String = System.getenv("QUIZ_API_KEY")
+    ?: Properties().apply {
+        rootProject.file("local.properties").takeIf { it.exists() }?.inputStream()?.use { load(it) }
+    }.getProperty("QUIZ_API_KEY")
+    ?: ""
 
 android {
     compileSdk {
@@ -21,6 +31,8 @@ android {
         targetSdk = libs.versions.targetSdk.get().toInt()
         versionCode = libs.versions.versionCode.get().toInt()
         versionName = libs.versions.versionName.get()
+
+        buildConfigField("String", "QUIZ_API_KEY", "\"$quizApiKey\"")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
