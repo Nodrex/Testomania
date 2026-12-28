@@ -14,7 +14,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.graphics.Color
 import com.earth.testomania.ui.theme.DialogBkgDark
 import com.earth.testomania.ui.theme.DialogBkgLight
 import kotlinx.coroutines.CoroutineScope
@@ -59,7 +58,6 @@ fun AppModalSheet(controller: SheetController, content: @Composable ColumnScope.
         onDismissRequest = controller::onDismissed,
         sheetState = controller.sheetState,
         containerColor = if (isSystemInDarkTheme()) DialogBkgDark else DialogBkgLight,
-        scrimColor = Color.Transparent,
         content = content,
     )
 }
