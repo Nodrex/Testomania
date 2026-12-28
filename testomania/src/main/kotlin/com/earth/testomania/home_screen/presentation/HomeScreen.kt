@@ -15,7 +15,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.constraintlayout.compose.ConstraintLayout
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.earth.testomania.home_screen.presentation.ui_components.AboutBottomSheet
 import com.earth.testomania.home_screen.presentation.ui_components.CustomSnackBar
@@ -80,23 +79,14 @@ fun HomeScreen(
                 CustomSnackBar(scaffoldState)
             },
         ) {
-            ConstraintLayout(
-                modifier = Modifier.fillMaxSize()
-            ) {
-                val (grid, searchBar) = createRefs()
-
-                GridWithItems(
-                    Modifier.constrainAs(grid) {
-                        top.linkTo(parent.top)
-                        bottom.linkTo(searchBar.top)
-                    },
-                    viewModel,
-                    navigator,
-                    scaffoldState,
-                    modalBottomSheetState,
-                    halfScreenHeight,
-                )
-            }
+            GridWithItems(
+                Modifier.fillMaxSize(),
+                viewModel,
+                navigator,
+                scaffoldState,
+                modalBottomSheetState,
+                halfScreenHeight,
+            )
         }
     }
 
