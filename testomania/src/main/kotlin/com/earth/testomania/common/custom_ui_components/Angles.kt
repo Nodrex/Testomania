@@ -34,7 +34,7 @@ fun DialogCloseAngle(scope: CoroutineScope, modalBottomSheetState: ModalBottomSh
                     modalBottomSheetState.hide()
                 }
             },
-        painter = painterResource(id = R.drawable.ic_orbit_chevron_down),
+        painter = painterResource(id = kiwi.orbit.compose.icons.R.drawable.ic_orbit_chevron_down),
         contentDescription = "",
     )
 }

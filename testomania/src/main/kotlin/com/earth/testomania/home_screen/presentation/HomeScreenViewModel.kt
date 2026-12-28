@@ -3,7 +3,7 @@ package com.earth.testomania.home_screen.presentation
 import androidx.lifecycle.ViewModel
 import com.earth.testomania.R
 import com.earth.testomania.common.networking.NetworkConnectivityObserver
-import com.earth.testomania.destinations.*
+import com.ramcosta.composedestinations.generated.destinations.*
 import com.earth.testomania.home_screen.domain.model.HomeDestinationItem
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -17,184 +17,184 @@ class HomeScreenViewModel @Inject constructor(
         HomeDestinationItem(
             name = R.string.about,
             icon = R.drawable.about,
-            destination = AboutBottomSheetDestination
+            destination = HomeAboutDestination
         ),
         //TODO commenting temporarily, while we fix bug to show correct category on result screen
         //not to delay app release further
         /*HomeDestinationItem(
             name = R.string.technical_tests,
             icon = R.drawable.it,
-            destination = InformationalTechnologiesQuizDestination
+            destination = HomeInformationalTechnologiesDestination
         ),*/
         HomeDestinationItem(
             name = R.string.linux,
             icon = R.drawable.linux,
-            destination = LinuxQuizDestination
+            destination = HomeLinuxDestination
         ),
         HomeDestinationItem(
             name = R.string.devops,
             icon = R.drawable.devops,
-            destination = DevOpsQuizDestination
+            destination = HomeDevOpsDestination
         ),
         HomeDestinationItem(
             name = R.string.docker,
             icon = R.drawable.docker,
-            destination = DockerQuizDestination
+            destination = HomeDockerDestination
         ),
         HomeDestinationItem(
             name = R.string.html,
             icon = R.drawable.html,
-            destination = HTMLQuizDestination
+            destination = HomeHTMLDestination
         ),
         HomeDestinationItem(
             name = R.string.javascript,
             icon = R.drawable.js,
-            destination = JavaScriptQuizDestination
+            destination = HomeJavascriptDestination
         ),
         HomeDestinationItem(
             name = R.string.wordpress,
             icon = R.drawable.wordpress,
-            destination = WordPressQuizDestination
+            destination = HomeWordpressDestination
         ),
         HomeDestinationItem(
             name = R.string.kubernetes,
             icon = R.drawable.kubernetes,
-            destination = KubernetesQuizDestination
+            destination = HomeKubernetesDestination
         ),
         HomeDestinationItem(
             name = R.string.my_sql,
             icon = R.drawable.mysql,
-            destination = MySqlQuizDestination
+            destination = HomeMySqlDestination
         ),
         HomeDestinationItem(
             name = R.string.php,
             icon = R.drawable.php,
-            destination = PHPQuizDestination
+            destination = HomePHPDestination
         ),
         HomeDestinationItem(
             name = R.string.programing,
             icon = R.drawable.programming,
-            destination = ProgramingQuizDestination
+            destination = HomeProgramingDestination
         ),
         HomeDestinationItem(
             name = R.string.sql,
             icon = R.drawable.database,
-            destination = SQLQuizDestination
+            destination = HomeSQLDestination
         ),
         HomeDestinationItem(
             name = R.string.anime_manga,
             icon = R.drawable.anime,
-            destination = AnimeMangaQuizDestination
+            destination = HomeAnimeMangaDestination
         ),
         HomeDestinationItem(
             name = R.string.computers,
             icon = R.drawable.computers,
-            destination = ComputersQuizDestination
+            destination = HomeComputersDestination
         ),
         HomeDestinationItem(
             name = R.string.general_knowledge,
             icon = R.drawable.knowelage,
-            destination = GeneralKnowledgeQuizDestination
+            destination = HomeGeneralKnowledgeDestination
         ),
         HomeDestinationItem(
             name = R.string.music_and_theater,
             icon = R.drawable.theatre,
-            destination = MusicalsAndTheatersQuizDestination
+            destination = HomeMusicalsAndTheatersDestination
         ),
         HomeDestinationItem(
             R.string.books,
             icon = R.drawable.book,
-            destination = BookQuizDestination
+            destination = HomeBookDestination
         ),
         HomeDestinationItem(
             R.string.music,
             icon = R.drawable.music,
-            destination = MusicQuizDestination
+            destination = HomeMusicDestination
         ),
         HomeDestinationItem(
             R.string.tv,
             icon = R.drawable.tv,
-            destination = TVQuizDestination
+            destination = HomeTvDestination
         ),
         HomeDestinationItem(
             R.string.animals,
             icon = R.drawable.animal_koala,
-            destination = AnimalsQuizDestination
+            destination = HomeAnimalsDestination
         ),
         HomeDestinationItem(
             R.string.art,
             icon = R.drawable.art,
-            destination = ArtQuizDestination
+            destination = HomeArtDestination
         ),
         HomeDestinationItem(
             R.string.board_games,
             icon = R.drawable.board_game,
-            destination = BoardGamesQuizDestination
+            destination = HomeBoardGamesDestination
         ),
         HomeDestinationItem(
             R.string.celebrities,
             icon = R.drawable.celebrities,
-            destination = CelebritiesQuizDestination
+            destination = HomeCelebritiesDestination
         ),
         HomeDestinationItem(
             R.string.comics,
             icon = R.drawable.comics,
-            destination = ComicsQuizDestination
+            destination = HomeComicsDestination
         ),
         HomeDestinationItem(
             R.string.gadgets,
             icon = R.drawable.gadget,
-            destination = GadgetsQuizDestination
+            destination = HomeGadgetsDestination
         ),
         HomeDestinationItem(
             R.string.geography,
             icon = R.drawable.geography,
-            destination = GeographyQuizDestination
+            destination = HomeGeographyDestination
         ),
         HomeDestinationItem(
             R.string.history,
             icon = R.drawable.history,
-            destination = HistoryQuizDestination
+            destination = HomeHistoryDestination
         ),
         HomeDestinationItem(
             R.string.math,
             icon = R.drawable.math,
-            destination = MathQuizDestination
+            destination = HomeMathDestination
         ),
         HomeDestinationItem(
             R.string.movies,
             icon = R.drawable.movies,
-            destination = MoviesQuizDestination
+            destination = HomeMoviesDestination
         ),
         HomeDestinationItem(
             R.string.mythology,
             icon = R.drawable.mythology,
-            destination = MythQuizDestination
+            destination = HomeMythDestination
         ),
         HomeDestinationItem(
             R.string.nature,
             icon = R.drawable.nature,
-            destination = NatureQuizDestination
+            destination = HomeNatureDestination
         ),
         HomeDestinationItem(
             R.string.politics,
             icon = R.drawable.politics,
-            destination = PoliticsQuizDestination
+            destination = HomePoliticsDestination
         ),
         HomeDestinationItem(
             R.string.sports,
             icon = R.drawable.sports,
-            destination = SportsQuizDestination
+            destination = HomeSportsDestination
         ),
         HomeDestinationItem(
             R.string.vehicles,
             icon = R.drawable.vehilces,
-            destination = VehiclesQuizDestination
+            destination = HomeVehiclesDestination
         ),
         HomeDestinationItem(
             R.string.video_games,
             icon = R.drawable.video_games,
-            destination = VideoGamesQuizDestination
+            destination = HomeVideoGamesDestination
         ),
     )
 

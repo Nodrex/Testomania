@@ -20,13 +20,13 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.core.content.ContextCompat.startActivity
 import com.earth.testomania.R
 import com.earth.testomania.common.custom_ui_components.DialogCloseAngle
 import com.earth.testomania.common.data.Developer
 import com.earth.testomania.common.data.developers
 import com.earth.testomania.common.log
 import com.ramcosta.composedestinations.annotation.Destination
+import com.ramcosta.composedestinations.annotation.RootGraph
 import kiwi.orbit.compose.ui.controls.ChoiceTile
 import kiwi.orbit.compose.ui.controls.Icon
 import kiwi.orbit.compose.ui.controls.Text
@@ -34,7 +34,7 @@ import kotlinx.coroutines.CoroutineScope
 
 const val ABOUT_ROUT = "home/about"
 
-@Destination(route = ABOUT_ROUT)
+@Destination<RootGraph>(route = ABOUT_ROUT)
 @Composable
 fun AboutBottomSheet(
     modalBottomSheetState: ModalBottomSheetState,
@@ -56,15 +56,11 @@ fun AboutBottomSheet(
             .wrapContentSize()
             .padding(start = 20.dp, end = 20.dp, bottom = 20.dp)
             .clickable {
-                startActivity(
-                    context,
-                    Intent(Intent.ACTION_VIEW, Uri.parse(appGithubUrl)),
-                    null
-                )
+                context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(appGithubUrl)))
             }
         ) {
             Icon(
-                painter = painterResource(id = R.drawable.ic_orbit_github),
+                painter = painterResource(id = kiwi.orbit.compose.icons.R.drawable.ic_orbit_github),
                 contentDescription = "",
             )
             Text(
@@ -126,7 +122,7 @@ fun AboutDeveloper(developer: Developer) {
                                 installBrowserForGithub
                             )
                         },
-                        painter = painterResource(id = R.drawable.ic_orbit_github),
+                        painter = painterResource(id = kiwi.orbit.compose.icons.R.drawable.ic_orbit_github),
                         contentDescription = "",
                     )
 
@@ -141,7 +137,7 @@ fun AboutDeveloper(developer: Developer) {
                                 installBrowserForLinkedIn
                             )
                         },
-                        painter = painterResource(id = R.drawable.ic_orbit_linkedin),
+                        painter = painterResource(id = kiwi.orbit.compose.icons.R.drawable.ic_orbit_linkedin),
                         contentDescription = "",
                     )
                 }
@@ -153,11 +149,7 @@ fun AboutDeveloper(developer: Developer) {
 
 private fun openBrowser(context: Context, url: String, toastText: String) {
     try {
-        startActivity(
-            context,
-            Intent(Intent.ACTION_VIEW, Uri.parse(url)),
-            null
-        )
+        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
     } catch (e: Exception) {
         log(e)
         Toast.makeText(context, toastText, Toast.LENGTH_LONG).show()

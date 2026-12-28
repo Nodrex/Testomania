@@ -17,6 +17,6 @@ data class Quiz(
     val explanation: String = "",
     val answers: List<Answer> = emptyList(),
 ) : Parcelable {
-    val correctAnswerCount = answers.count { it.isCorrect }
-    val hasMultiAnswer = correctAnswerCount > 1
+    val correctAnswerCount: Int get() = answers.count { it.isCorrect }
+    val hasMultiAnswer: Boolean get() = correctAnswerCount > 1
 }

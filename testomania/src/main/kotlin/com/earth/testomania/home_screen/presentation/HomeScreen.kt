@@ -16,7 +16,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.constraintlayout.compose.ConstraintLayout
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.earth.testomania.home_screen.presentation.ui_components.AboutBottomSheet
 import com.earth.testomania.home_screen.presentation.ui_components.CustomSnackBar
 import com.earth.testomania.home_screen.presentation.ui_components.GridWithItems
@@ -24,13 +24,14 @@ import com.earth.testomania.home_screen.presentation.ui_components.NetworkStateM
 import com.earth.testomania.ui.theme.DialogBkgDark
 import com.earth.testomania.ui.theme.DialogBkgLight
 import com.ramcosta.composedestinations.annotation.Destination
+import com.ramcosta.composedestinations.annotation.RootGraph
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterialApi::class)
 @SuppressLint("UnusedMaterialScaffoldPaddingParameter", "MaterialDesignInsteadOrbitDesign")
 @Preview(showSystemUi = true)
-@Destination(route = "home", start = true)
+@Destination<RootGraph>(route = "home", start = true)
 @Composable
 fun HomeScreen(
     navigator: DestinationsNavigator? = null,

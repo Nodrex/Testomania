@@ -6,10 +6,13 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.input.clearText
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.*
+import androidx.compose.material3.TextField
+import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
@@ -50,22 +53,22 @@ fun FeedbackBottomSheet(
         )
         Spacer(modifier = Modifier.height(20.dp))
 
-        var text by remember { mutableStateOf("") }
+        val textState = rememberTextFieldState()
         val keyboardController = LocalSoftwareKeyboardController.current
 
         TextField(
-            value = text,
-            onValueChange = { newText -> text = newText },
+            state = textState,
             modifier = Modifier.fillMaxWidth(),
             textStyle = MaterialTheme.typography.body1,
             shape = RoundedCornerShape(6.dp),
             keyboardOptions = KeyboardOptions(imeAction = androidx.compose.ui.text.input.ImeAction.Send),
-            keyboardActions = KeyboardActions(onSend = {
-                sendFeedbackAndCloseBottomSheet(scope, modalBottomSheetState, text, viewModel, keyboardController)
-                text = ""
-            }),
-            colors = TextFieldDefaults.textFieldColors(
-                backgroundColor = if (isSystemInDarkTheme()) Gray else Color.White,
+            onKeyboardAction = {
+                sendFeedbackAndCloseBottomSheet(scope, modalBottomSheetState, textState.text.toString(), viewModel, keyboardController)
+                textState.clearText()
+            },
+            colors = TextFieldDefaults.colors(
+                focusedContainerColor = if (isSystemInDarkTheme()) Gray else Color.White,
+                unfocusedContainerColor = if (isSystemInDarkTheme()) Gray else Color.White,
                 focusedIndicatorColor = Color.Transparent,
                 unfocusedIndicatorColor = Color.Transparent,
                 cursorColor = OrbitTheme.colors.primary.strong,
@@ -86,11 +89,11 @@ fun FeedbackBottomSheet(
                 sendFeedbackAndCloseBottomSheet(
                     scope,
                     modalBottomSheetState,
-                    text,
+                    textState.text.toString(),
                     viewModel,
                     keyboardController
                 )
-                text = ""
+                textState.clearText()
             }) {
             Box(
                 contentAlignment = Alignment.Center
