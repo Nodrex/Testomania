@@ -35,12 +35,12 @@ To add a category, copy an existing file, register it as a tile in `HomeScreenVi
 
 **Data flow.** `DestinationViewModel` collects `GetQuizUseCase()`, which wraps a repository `Flow<DataState<...>>` (Loading/Success/Error) and maps `Quiz` to `QuizUIState`. The ViewModel exposes `data` (a Compose `mutableStateListOf`) and `error` (a `SharedFlow` of string resource ids). Two quiz backends sit behind repositories, each with its own Hilt module that supplies its own Retrofit instance: `apis/quiz/quizapi` (tech categories) and `apis/quiz/opentdb` (opentdb.com, general knowledge). `skills/` is a separate feature (math skills tests, `SkillzTestScreen`) and has the only unit test.
 
-**Quiz screen.** `MainQuizScreen` is a `HorizontalPager` (foundation pager) of questions with a `BottomBar` and a feedback `ModalBottomSheetLayout`. It still uses Material 2 for the bottom sheet and Scaffold, Material 3 for `BottomAppBar` and `TextField`, and Orbit (`kiwi.orbit.compose`) for most controls and theming. All three coexist.
+**Quiz screen.** `MainQuizScreen` is a `HorizontalPager` (foundation pager) of questions with a `BottomBar` and a feedback `ModalBottomSheetLayout`. UI is Orbit (`kiwi.orbit.compose`) for controls, theming, text fields and toasts, plus Material 3 for `BottomAppBar`, `ModalBottomSheet` and ripple. Material 2 is gone. Bottom sheets go through `SheetController` / `AppModalSheet` (`common/custom_ui_components`). Toasts use Orbit's `ToastHostState` via `showToast`.
 
 ## Gotchas
 
 - **Library resources need their own `R`.** Non-transitive R classes are on, so Orbit drawables are referenced as `kiwi.orbit.compose.icons.R.drawable.ic_orbit_*` and `kiwi.orbit.compose.illustrations.R.drawable.il_orbit_*`, not `com.earth.testomania.R`.
-- **Orbit lint rule** `MaterialDesignInsteadOrbitDesign` is an error. The snackbar (`CustomSnackBar`) and the feedback `TextField` suppress it on purpose. Tracked in GitHub issue #426.
+- **Orbit lint rule** `MaterialDesignInsteadOrbitDesign` is an error in `lintDebug` (and CI). Use the Orbit equivalent of any Material control (`Button`, `TextField`, `ToastHost`, ...) instead of suppressing it.
 - **Edge-to-edge** is enabled via `enableEdgeToEdge()` in `MainActivity`; screens apply their own `statusBarsPadding()` / `navigationBarsPadding()`. Don't put a `ConstraintLayout` around content that references an unconstrained `createRefs()` item. The newer ConstraintLayout then wraps the content's height instead of filling the screen (this broke the home grid once).
 - **Firebase:** `google-services.json` is committed under `testomania/`, but CI overwrites it from a secret for release builds. Crashlytics is disabled for debug builds; the `log()` helper in `common/Util.kt` routes to Logcat in debug and Crashlytics in release.
 - Renovate (`renovate.json`) opens dependency PRs, so version bumps may already be in flight.

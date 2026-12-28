@@ -3,9 +3,6 @@ package com.earth.testomania.home_screen.presentation.ui_components
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.grid.*
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.ExperimentalMaterialApi
-import androidx.compose.material.ModalBottomSheetState
-import androidx.compose.material.ScaffoldState
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
@@ -17,8 +14,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.earth.testomania.R
-import com.earth.testomania.common.custom_ui_components.dismissSnackbar
-import com.earth.testomania.common.custom_ui_components.showSnackbar
+import com.earth.testomania.common.custom_ui_components.SheetController
+import com.earth.testomania.common.custom_ui_components.showToast
 import com.earth.testomania.common.networking.ConnectivityObserver
 import com.earth.testomania.common.networking.NetworkConnectivityObserver
 import com.earth.testomania.home_screen.domain.model.HomeDestinationItem
@@ -27,17 +24,17 @@ import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import kiwi.orbit.compose.ui.controls.Icon
 import kiwi.orbit.compose.ui.controls.SurfaceCard
 import kiwi.orbit.compose.ui.controls.TextField
+import kiwi.orbit.compose.ui.controls.ToastHostState
 import kiwi.orbit.compose.ui.controls.Text
 import kotlinx.coroutines.launch
 
-@OptIn(ExperimentalMaterialApi::class)
 @Composable
 fun GridWithItems(
     modifier: Modifier,
     viewModel: HomeScreenViewModel,
     navigator: DestinationsNavigator?,
-    scaffoldState: ScaffoldState,
-    modalBottomSheetState: ModalBottomSheetState,
+    toastHostState: ToastHostState,
+    aboutSheet: SheetController,
     halfScreenHeight: Dp,
 ) {
     val contentPadding = 20.dp
@@ -87,8 +84,8 @@ fun GridWithItems(
             CardButton(
                 item,
                 navigator,
-                scaffoldState,
-                modalBottomSheetState,
+                toastHostState,
+                aboutSheet,
                 viewModel.networkObserver,
                 index == destinations.lastIndex
             )
@@ -96,13 +93,12 @@ fun GridWithItems(
     }
 }
 
-@OptIn(ExperimentalMaterialApi::class)
 @Composable
 fun CardButton(
     destinationInfo: HomeDestinationItem,
     navigator: DestinationsNavigator? = null,
-    scaffoldState: ScaffoldState,
-    modalBottomSheetState: ModalBottomSheetState,
+    toastHostState: ToastHostState,
+    aboutSheet: SheetController,
     networkConnectivityObserver: NetworkConnectivityObserver,
     addBottomPadding: Boolean
 ) {
@@ -126,18 +122,14 @@ fun CardButton(
         shape = RoundedCornerShape(10.dp),
         enabled = true,
         onClick = {
-            dismissSnackbar(scaffoldState)
-
             if (status == ConnectivityObserver.ConnectionState.Unavailable) {
-                showSnackbar(scope, scaffoldState, infoText, dismissText)
+                showToast(toastHostState, infoText, dismissText)
                 return@SurfaceCard
             }
 
             when (destinationInfo.destination?.route) {
                 ABOUT_ROUT -> {
-                    scope.launch {
-                        modalBottomSheetState.show()
-                    }
+                    aboutSheet.show()
                 }
                 else -> navigator?.navigate(destinationInfo.destination ?: return@SurfaceCard)
             }

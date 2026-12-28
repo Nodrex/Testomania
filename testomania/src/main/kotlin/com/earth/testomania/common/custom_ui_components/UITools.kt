@@ -1,23 +1,11 @@
 package com.earth.testomania.common.custom_ui_components
 
-import androidx.compose.material.ScaffoldState
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.launch
+import kiwi.orbit.compose.ui.controls.ToastHostState
 
-fun dismissSnackbar(scaffoldState: ScaffoldState?) {
-    scaffoldState?.snackbarHostState?.currentSnackbarData?.dismiss()
-}
-
-fun showSnackbar(
-    scope: CoroutineScope,
-    scaffoldState: ScaffoldState?,
+fun showToast(
+    toastHostState: ToastHostState,
     message: String,
-    actionLabel: String = ""
+    actionLabel: String? = null,
 ) {
-    scope.launch {
-        scaffoldState?.snackbarHostState?.showSnackbar(
-            message = message,
-            actionLabel = actionLabel
-        )
-    }
+    toastHostState.showToast(message = message, actionLabel = actionLabel)
 }
