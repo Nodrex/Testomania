@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Testomania logo: four colored quadrants with shapes and a "t". Authored in a 432 unit space
+     (the old raster foreground size) and scaled to the 108dp adaptive-icon canvas. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:scaleX="0.25"
+        android:scaleY="0.25">
+        <!-- quadrants of a circle centred at (216,216), r=129 -->
+        <path android:fillColor="#36C0AD" android:pathData="M216,216 L216,87 A129,129 0 0 0 87,216 Z" />
+        <path android:fillColor="#C93E4F" android:pathData="M216,216 L345,216 A129,129 0 0 0 216,87 Z" />
+        <path android:fillColor="#DBAB30" android:pathData="M216,216 L87,216 A129,129 0 0 0 216,345 Z" />
+        <path android:fillColor="#E7E9EA" android:pathData="M216,216 L216,345 A129,129 0 0 0 345,216 Z" />
+        <!-- circle -->
+        <path android:fillColor="#FFFFFF" android:pathData="M143,165 a23,23 0 1,0 46,0 a23,23 0 1,0 -46,0" />
+        <!-- triangle -->
+        <path android:fillColor="#FFFFFF" android:pathData="M272,143.5 L298.5,188 L245.5,188 Z" />
+        <!-- square -->
+        <path android:fillColor="#FFFFFF" android:pathData="M146,245 H186 A3,3 0 0 1 189,248 V288 A3,3 0 0 1 186,291 H146 A3,3 0 0 1 143,288 V248 A3,3 0 0 1 146,245 Z" />
+        <!-- "t" -->
+        <path android:fillColor="#2BBDA8" android:pathData="M271.7,231.0 L272.5,231.1 L272.9,231.6 L273.1,233.0 L271.7,240.0 L271.0,246.3 L271.0,247.7 L271.7,248.8 L273.0,249.1 L298.0,249.1 L299.9,249.5 L300.4,250.1 L300.6,251.0 L299.0,261.5 L298.2,263.8 L297.8,264.2 L296.0,264.7 L270.0,264.7 L268.5,265.0 L267.5,266.1 L265.6,275.0 L264.8,282.0 L265.0,283.5 L265.9,285.7 L268.1,287.3 L270.0,287.8 L273.0,287.7 L276.6,286.0 L279.9,280.3 L280.5,278.1 L281.1,277.5 L283.0,277.1 L296.0,277.1 L298.0,277.4 L298.8,277.7 L299.1,278.2 L298.8,280.1 L296.0,288.6 L294.0,291.5 L293.4,292.9 L290.7,296.2 L287.6,299.0 L282.5,301.9 L275.0,303.8 L270.0,304.3 L264.0,304.2 L260.0,303.7 L254.2,302.2 L249.3,299.1 L246.7,295.8 L245.7,293.0 L245.1,289.0 L245.1,284.0 L245.7,279.0 L248.0,266.2 L246.7,264.9 L241.0,264.6 L240.2,264.3 L239.9,263.8 L239.8,262.0 L241.0,255.3 L242.4,250.0 L243.1,249.4 L248.9,249.1 L250.8,248.2 L251.9,245.3 L252.7,240.1 L253.4,238.9 L256.4,237.0 L260.2,235.9 L263.6,234.1 L266.8,233.2 L271.4,231.1 Z" />
+    </group>
+</vector>
