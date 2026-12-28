@@ -1,16 +1,19 @@
 plugins {
-    id("com.android.application")
-    id("kotlin-android")
-    id("kotlin-parcelize")
-    id("kotlin-kapt")
-    id("dagger.hilt.android.plugin")
-    id("com.google.devtools.ksp") version ("1.7.0-1.0.6")
-    id("com.google.gms.google-services")
-    id("com.google.firebase.crashlytics")
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.kotlin.parcelize)
+    alias(libs.plugins.ksp)
+    alias(libs.plugins.hilt)
+    alias(libs.plugins.google.services)
+    alias(libs.plugins.crashlytics)
 }
 
 android {
-    compileSdk = libs.versions.compileSdk.get().toInt()
+    compileSdk {
+        version = release(libs.versions.compileSdk.get().toInt()) {
+            minorApiLevel = 1
+        }
+    }
     namespace = "com.earth.testomania"
     defaultConfig {
         applicationId = "com.earth.testomania"
@@ -54,19 +57,14 @@ android {
     }
 
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_1_8
-        targetCompatibility = JavaVersion.VERSION_1_8
-    }
-    kotlinOptions {
-        jvmTarget = "1.8"
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
     buildFeatures {
+        buildConfig = true
         compose = true
     }
-    composeOptions {
-        kotlinCompilerExtensionVersion = libs.versions.composeCompiler.get()
-    }
-    packagingOptions {
+    packaging {
         resources {
             excludes += ("/META-INF/{AL2.0,LGPL2.1}")
         }
@@ -76,18 +74,18 @@ android {
             isIncludeAndroidResources = true
         }
     }
+}
 
-    applicationVariants.all {
-        kotlin.sourceSets {
-            getByName(name) {
-                kotlin.srcDir("build/generated/ksp/$name/kotlin")
-            }
-        }
+kotlin {
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
     }
 }
 
 dependencies {
 
+    implementation(platform(libs.androidx.compose.bom))
+    implementation(platform(libs.firebase.analytics))
     implementation(libs.bundles.androidx)
     implementation(libs.bundles.kiwi)
     implementation(libs.bundles.google)
@@ -98,22 +96,21 @@ dependencies {
     implementation(libs.bundles.moshi)
     implementation(libs.bundles.coroutines)
 
-    implementation(platform(libs.firebase.analytics))
     implementation(libs.firebase.analytics.ktx)
 
     testImplementation(libs.bundles.test)
+    androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.bundles.android.test)
     debugImplementation(libs.bundles.debug.tools)
 
-    kapt(libs.androidx.room.compiler)
-    kapt(libs.moshi.codegen)
-    kapt(libs.google.hilt.androidCompiler)
-    kaptTest(libs.google.hilt.androidCompiler)
-    kapt(libs.google.hilt.compiler)
+    ksp(libs.moshi.codegen)
+    ksp(libs.google.hilt.androidCompiler)
+    kspTest(libs.google.hilt.androidCompiler)
+    ksp(libs.google.hilt.compiler)
     ksp(libs.raamcosta.destinations.ksp)
 }
 
-task("version") {
+tasks.register("version") {
     doLast {
         println("versionName: " + android.defaultConfig.versionName)
     }

@@ -5,9 +5,9 @@ import android.util.Log
 import com.earth.testomania.BuildConfig
 import com.earth.testomania.common.model.Quiz
 import com.earth.testomania.common.model.QuizUIState
-import com.google.firebase.analytics.ktx.analytics
+import com.google.firebase.analytics.analytics
 import com.google.firebase.crashlytics.FirebaseCrashlytics
-import com.google.firebase.ktx.Firebase
+import com.google.firebase.Firebase
 import com.squareup.moshi.JsonAdapter
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory

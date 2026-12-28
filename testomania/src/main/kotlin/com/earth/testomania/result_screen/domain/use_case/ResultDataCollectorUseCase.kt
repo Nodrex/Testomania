@@ -16,7 +16,7 @@ class ResultDataCollectorUseCase {
         val correctProgress = overallScore / quizList.size.toFloat()
 
         val resultData = ResultData(
-            R.drawable.ic_orbit_dashboard,
+            kiwi.orbit.compose.icons.R.drawable.ic_orbit_dashboard,
             quizCategoryName,
             correctProgress,
             correctProgress > 0.5,

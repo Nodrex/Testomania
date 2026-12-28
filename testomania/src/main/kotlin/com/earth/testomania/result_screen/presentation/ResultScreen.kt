@@ -16,20 +16,21 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.earth.testomania.R
 import com.earth.testomania.common.custom_ui_components.AnswerTileState
 import com.earth.testomania.common.custom_ui_components.TestomaniaChoiceTile
 import com.earth.testomania.result_screen.domain.model.IncorrectlyAnsweredQuizModel
 import com.earth.testomania.result_screen.domain.model.ResultData
 import com.ramcosta.composedestinations.annotation.Destination
+import com.ramcosta.composedestinations.annotation.RootGraph
 import kiwi.orbit.compose.ui.OrbitTheme
 import kiwi.orbit.compose.ui.controls.LinearProgressIndicator
 import kiwi.orbit.compose.ui.controls.SurfaceCard
 import kiwi.orbit.compose.ui.controls.Text
 import kotlin.math.roundToInt
 
-@Destination(
+@Destination<RootGraph>(
     route = "home/result"
 )
 @Composable
@@ -40,8 +41,8 @@ fun ResultScreen(
     val viewModel: ResultScreenViewModel = hiltViewModel()
     viewModel.resultData = resultData
 
-    val illustrationRes = if (viewModel.resultData.isTestDone) R.drawable.il_orbit_success
-    else R.drawable.il_orbit_error
+    val illustrationRes = if (viewModel.resultData.isTestDone) kiwi.orbit.compose.illustrations.R.drawable.il_orbit_success
+    else kiwi.orbit.compose.illustrations.R.drawable.il_orbit_error
 
     Column(
         modifier = Modifier

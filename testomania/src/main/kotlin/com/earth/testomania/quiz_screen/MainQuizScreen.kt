@@ -1,4 +1,3 @@
-@file:OptIn(ExperimentalPagerApi::class)
 
 package com.earth.testomania.quiz_screen
 
@@ -17,6 +16,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.PagerState
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.constraintlayout.compose.ConstraintLayout
 import androidx.constraintlayout.compose.Dimension
 import androidx.core.content.res.ResourcesCompat.ID_NULL
@@ -27,11 +29,8 @@ import com.earth.testomania.quiz_screen.ui_components.BottomBar
 import com.earth.testomania.quiz_screen.ui_components.FeedbackBottomSheet
 import com.earth.testomania.ui.theme.DialogBkgDark
 import com.earth.testomania.ui.theme.DialogBkgLight
-import com.google.accompanist.pager.ExperimentalPagerApi
-import com.google.accompanist.pager.HorizontalPager
-import com.google.accompanist.pager.PagerState
-import com.google.accompanist.pager.rememberPagerState
 import com.ramcosta.composedestinations.annotation.Destination
+import com.ramcosta.composedestinations.annotation.RootGraph
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import kotlinx.coroutines.launch
 
@@ -39,7 +38,7 @@ import kotlinx.coroutines.launch
 const val TECHNICAL_ROUTE = "home/technical_tests"
 
 //TODO we need to fix it
-@Destination(
+@Destination<RootGraph>(
     route = TECHNICAL_ROUTE,
 //    deepLinks = [
 //        DeepLink(uriPattern = "testomania://home/technical_tests")
@@ -59,14 +58,14 @@ fun MainQuizScreen(
     else CreateQuizScreen(data, navigator, viewModel)
 }
 
-@OptIn(ExperimentalPagerApi::class, ExperimentalMaterialApi::class)
+@OptIn(ExperimentalMaterialApi::class)
 @Composable
 private fun CreateQuizScreen(
     quizList: List<QuizUIState>,
     navigator: DestinationsNavigator,
     viewModel: DestinationViewModel,
 ) {
-    val pagerState = rememberPagerState()
+    val pagerState = rememberPagerState(pageCount = { quizList.size })
 
     var currentProgress by remember {
         mutableStateOf(0)
@@ -150,7 +149,6 @@ private fun QuestionAndAnswers(
 
     HorizontalPager(
         modifier = modifier.fillMaxSize(),
-        count = quizList.size,
         state = pagerState,
     ) { pageIndex ->
         ConstraintLayout(modifier = Modifier.fillMaxSize()) {

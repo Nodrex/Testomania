@@ -6,6 +6,7 @@ import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.ExperimentalMaterialApi
 import androidx.compose.material.ModalBottomSheetState
@@ -20,20 +21,17 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.constraintlayout.compose.ConstrainedLayoutReference
 import androidx.constraintlayout.compose.ConstraintLayoutScope
-import androidx.core.content.ContextCompat
 import com.earth.testomania.R
 import com.earth.testomania.common.model.QuizUIState
-import com.earth.testomania.destinations.ResultScreenDestination
+import com.ramcosta.composedestinations.generated.destinations.HomeResultDestination
 import com.earth.testomania.quiz_categories.viewmodel.DestinationViewModel
 import com.earth.testomania.result_screen.domain.use_case.ResultDataCollectorUseCase
-import com.google.accompanist.pager.ExperimentalPagerApi
-import com.google.accompanist.pager.PagerState
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import kiwi.orbit.compose.ui.controls.Icon
 import kiwi.orbit.compose.ui.controls.SurfaceCard
 import kotlinx.coroutines.launch
 
-@OptIn(ExperimentalPagerApi::class, ExperimentalMaterialApi::class)
+@OptIn(ExperimentalMaterialApi::class)
 @Composable
 fun ConstraintLayoutScope.BottomBar(
     navigation: ConstrainedLayoutReference,
@@ -60,7 +58,7 @@ fun ConstraintLayoutScope.BottomBar(
             BottomBarItem(R.string.navigation_finish, R.drawable.finish_line) {
                 navigator.navigateUp()
                 navigator.navigate(
-                    ResultScreenDestination(
+                    HomeResultDestination(
                         ResultDataCollectorUseCase().getQuizResult(
                             quizList,
                             viewModel.overallScore,
@@ -75,14 +73,10 @@ fun ConstraintLayoutScope.BottomBar(
                 }
             }
             BottomBarItem(R.string.help, R.drawable.google_logo_outline) {
-                ContextCompat.startActivity(
-                    context,
-                    Intent(
+                context.startActivity(Intent(
                         Intent.ACTION_VIEW,
                         Uri.parse("https://www.google.com/search?q=${viewModel.getCurrentQuiz().quiz.question}")
-                    ),
-                    null
-                )
+                    ))
             }
         },
         floatingActionButton = {
@@ -105,7 +99,7 @@ fun ConstraintLayoutScope.BottomBar(
             ) {
                 Icon(
                     //modifier = Modifier.fillMaxSize().padding(10.dp),
-                    painter = painterResource(id = R.drawable.ic_orbit_chevron_double_forward),
+                    painter = painterResource(id = kiwi.orbit.compose.icons.R.drawable.ic_orbit_chevron_double_forward),
                     contentDescription = "",
                     tint = if (isSystemInDarkTheme()) Color.White else Color.Black,
                 )
@@ -143,7 +137,6 @@ private fun BottomBarItem(
     }
 }
 
-@OptIn(ExperimentalPagerApi::class)
 private fun findFirstIndexOfUnansweredQuestion(
     quizList: List<QuizUIState>,
     pagerState: PagerState,
