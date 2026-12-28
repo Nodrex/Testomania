@@ -7,6 +7,7 @@ import androidx.compose.material.ExperimentalMaterialApi
 import androidx.compose.material.ModalBottomSheetState
 import androidx.compose.material.ScaffoldState
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -25,6 +26,7 @@ import com.earth.testomania.home_screen.presentation.HomeScreenViewModel
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import kiwi.orbit.compose.ui.controls.Icon
 import kiwi.orbit.compose.ui.controls.SurfaceCard
+import kiwi.orbit.compose.ui.controls.TextField
 import kiwi.orbit.compose.ui.controls.Text
 import kotlinx.coroutines.launch
 
@@ -40,6 +42,12 @@ fun GridWithItems(
 ) {
     val contentPadding = 20.dp
 
+    var query by rememberSaveable { mutableStateOf("") }
+    val names = viewModel.destinations.map { stringResource(it.name) }
+    val destinations = viewModel.destinations.filterIndexed { index, _ ->
+        names[index].contains(query.trim(), ignoreCase = true)
+    }
+
     LazyVerticalGrid(
         modifier = modifier,
         columns = GridCells.Fixed(2),
@@ -49,19 +57,40 @@ fun GridWithItems(
     ) {
 
         // TODO place image in a column followed by tiles with grid layout
-        header {
-            GridHeader(halfScreenHeight)
+        if (query.isBlank()) {
+            header(key = "illustration") {
+                GridHeader(halfScreenHeight)
+            }
         }
 
-        items(viewModel.destinations.size) { index ->
-            val item = viewModel.destinations[index]
+        header(key = "search") {
+            TextField(
+                value = query,
+                onValueChange = { query = it },
+                modifier = Modifier.fillMaxWidth(),
+                placeholder = { Text(stringResource(R.string.search_tests)) },
+            )
+        }
+
+        if (destinations.isEmpty()) {
+            header(key = "no_results") {
+                Text(
+                    text = stringResource(R.string.no_tests_found),
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+        }
+
+        items(destinations.size, key = { destinations[it].name }) { index ->
+            val item = destinations[index]
             CardButton(
                 item,
                 navigator,
                 scaffoldState,
                 modalBottomSheetState,
                 viewModel.networkObserver,
-                index == viewModel.destinations.lastIndex
+                index == destinations.lastIndex
             )
         }
     }
@@ -134,7 +163,8 @@ fun CardButton(
 }
 
 fun LazyGridScope.header(
+    key: Any? = null,
     content: @Composable LazyGridItemScope.() -> Unit
 ) {
-    item(span = { GridItemSpan(this.maxLineSpan) }, content = content)
+    item(key = key, span = { GridItemSpan(this.maxLineSpan) }, content = content)
 }
