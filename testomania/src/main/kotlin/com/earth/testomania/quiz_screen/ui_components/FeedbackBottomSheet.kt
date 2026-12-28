@@ -1,5 +1,6 @@
 package com.earth.testomania.quiz_screen.ui_components
 
+import android.annotation.SuppressLint
 import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
@@ -33,6 +34,7 @@ import kiwi.orbit.compose.ui.controls.Text
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
+@SuppressLint("MaterialDesignInsteadOrbitDesign")
 @OptIn(ExperimentalMaterialApi::class, ExperimentalComposeUiApi::class)
 @Composable
 fun FeedbackBottomSheet(

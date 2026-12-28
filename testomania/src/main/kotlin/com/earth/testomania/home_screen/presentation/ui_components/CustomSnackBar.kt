@@ -1,5 +1,6 @@
 package com.earth.testomania.home_screen.presentation.ui_components
 
+import android.annotation.SuppressLint
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.*
@@ -13,6 +14,7 @@ import com.earth.testomania.ui.theme.LightDark
 import com.earth.testomania.ui.theme.LightGray
 import kiwi.orbit.compose.ui.controls.Text
 
+@SuppressLint("MaterialDesignInsteadOrbitDesign")
 @Composable
 fun CustomSnackBar(scaffoldState: ScaffoldState) {
     SnackbarHost(
