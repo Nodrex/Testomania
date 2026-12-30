@@ -1,5 +1,3 @@
-@file:OptIn(ExperimentalMaterialApi::class)
-
 package com.earth.testomania.home_screen.presentation.ui_components
 
 import android.content.Context
@@ -10,8 +8,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.ExperimentalMaterialApi
-import androidx.compose.material.ModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -22,6 +18,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.earth.testomania.R
 import com.earth.testomania.common.custom_ui_components.DialogCloseAngle
+import com.earth.testomania.common.custom_ui_components.SheetController
 import com.earth.testomania.common.data.Developer
 import com.earth.testomania.common.data.developers
 import com.earth.testomania.common.log
@@ -30,16 +27,12 @@ import com.ramcosta.composedestinations.annotation.RootGraph
 import kiwi.orbit.compose.ui.controls.ChoiceTile
 import kiwi.orbit.compose.ui.controls.Icon
 import kiwi.orbit.compose.ui.controls.Text
-import kotlinx.coroutines.CoroutineScope
 
 const val ABOUT_ROUT = "home/about"
 
 @Destination<RootGraph>(route = ABOUT_ROUT)
 @Composable
-fun AboutBottomSheet(
-    modalBottomSheetState: ModalBottomSheetState,
-    scope: CoroutineScope
-) {
+fun AboutBottomSheet(sheetController: SheetController) {
     val context = LocalContext.current
     val appGithubUrl = stringResource(id = R.string.app_github_url)
 
@@ -84,7 +77,7 @@ fun AboutBottomSheet(
             AboutDeveloper(it)
         }
 
-        DialogCloseAngle(scope, modalBottomSheetState)
+        DialogCloseAngle(sheetController)
     }
 }
 

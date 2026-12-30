@@ -8,8 +8,6 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.ExperimentalMaterialApi
-import androidx.compose.material.ModalBottomSheetState
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
@@ -22,6 +20,7 @@ import androidx.compose.ui.unit.dp
 import androidx.constraintlayout.compose.ConstrainedLayoutReference
 import androidx.constraintlayout.compose.ConstraintLayoutScope
 import com.earth.testomania.R
+import com.earth.testomania.common.custom_ui_components.SheetController
 import com.earth.testomania.common.model.QuizUIState
 import com.ramcosta.composedestinations.generated.destinations.HomeResultDestination
 import com.earth.testomania.quiz_categories.viewmodel.DestinationViewModel
@@ -31,7 +30,6 @@ import kiwi.orbit.compose.ui.controls.Icon
 import kiwi.orbit.compose.ui.controls.SurfaceCard
 import kotlinx.coroutines.launch
 
-@OptIn(ExperimentalMaterialApi::class)
 @Composable
 fun ConstraintLayoutScope.BottomBar(
     navigation: ConstrainedLayoutReference,
@@ -40,7 +38,7 @@ fun ConstraintLayoutScope.BottomBar(
     quizList: List<QuizUIState>,
     navigator: DestinationsNavigator,
     viewModel: DestinationViewModel,
-    modalBottomSheetState: ModalBottomSheetState
+    feedbackSheet: SheetController
 ) {
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
@@ -68,9 +66,7 @@ fun ConstraintLayoutScope.BottomBar(
                 )
             }
             BottomBarItem(R.string.feedback, R.drawable.ic_feedback) {
-                scope.launch {
-                    modalBottomSheetState.show()
-                }
+                feedbackSheet.show()
             }
             BottomBarItem(R.string.help, R.drawable.google_logo_outline) {
                 context.startActivity(Intent(

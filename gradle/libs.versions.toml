@@ -20,9 +20,7 @@ androidx-compose-navigation-hilt = "androidx.hilt:hilt-navigation-compose:1.4.0"
 androidx-compose-foundation = { module = "androidx.compose.foundation:foundation" }
 androidx-compose-viewmodel-lifecycle = "androidx.lifecycle:lifecycle-viewmodel-compose:2.11.1"
 androidx-compose-ui = { module = "androidx.compose.ui:ui" }
-androidx-compose-material = { module = "androidx.compose.material:material" }
 androidx-compose-material3 = { module = "androidx.compose.material3:material3" }
-androidx-compose-material-icons-extended = { module = "androidx.compose.material:material-icons-extended" }
 androidx-compose-constraintlayout = "androidx.constraintlayout:constraintlayout-compose:1.1.2"
 androidx-tooling = { module = "androidx.compose.ui:ui-tooling" }
 androidx-tooling-preview = { module = "androidx.compose.ui:ui-tooling-preview" }
@@ -105,10 +103,8 @@ firebase = [
 androidx-compose = [
     "androidx-compose-foundation",
     "androidx-compose-ui",
-    "androidx-compose-material",
     "androidx-compose-material3",
     "androidx-compose-activity",
-    "androidx-compose-material-icons-extended",
     "androidx-compose-viewmodel-lifecycle",
     "androidx-compose-navigation-hilt",
     "androidx-compose-constraintlayout",

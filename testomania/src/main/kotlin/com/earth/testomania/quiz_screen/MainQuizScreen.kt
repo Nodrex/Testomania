@@ -1,14 +1,9 @@
 
 package com.earth.testomania.quiz_screen
 
-import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.material.ExperimentalMaterialApi
-import androidx.compose.material.ModalBottomSheetLayout
-import androidx.compose.material.ModalBottomSheetValue
-import androidx.compose.material.rememberModalBottomSheetState
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -22,13 +17,13 @@ import androidx.compose.foundation.pager.rememberPagerState
 import androidx.constraintlayout.compose.ConstraintLayout
 import androidx.constraintlayout.compose.Dimension
 import androidx.core.content.res.ResourcesCompat.ID_NULL
+import com.earth.testomania.common.custom_ui_components.AppModalSheet
+import com.earth.testomania.common.custom_ui_components.rememberSheetController
 import com.earth.testomania.common.model.QuizUIState
 import com.earth.testomania.quiz_categories.viewmodel.DestinationViewModel
 import com.earth.testomania.quiz_screen.*
 import com.earth.testomania.quiz_screen.ui_components.BottomBar
 import com.earth.testomania.quiz_screen.ui_components.FeedbackBottomSheet
-import com.earth.testomania.ui.theme.DialogBkgDark
-import com.earth.testomania.ui.theme.DialogBkgLight
 import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.annotation.RootGraph
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
@@ -58,7 +53,6 @@ fun MainQuizScreen(
     else CreateQuizScreen(data, navigator, viewModel)
 }
 
-@OptIn(ExperimentalMaterialApi::class)
 @Composable
 private fun CreateQuizScreen(
     quizList: List<QuizUIState>,
@@ -78,63 +72,45 @@ private fun CreateQuizScreen(
         }
     }
 
-    val modalBottomSheetState = rememberModalBottomSheetState(
-        initialValue = ModalBottomSheetValue.Hidden, skipHalfExpanded = true
-    )
+    val feedbackSheet = rememberSheetController()
 
-    val scope = rememberCoroutineScope()
-
-    BackHandler(enabled = modalBottomSheetState.isVisible) {
-        scope.launch {
-            modalBottomSheetState.hide()
-        }
+    AppModalSheet(feedbackSheet) {
+        FeedbackBottomSheet(feedbackSheet, viewModel)
     }
 
-    ModalBottomSheetLayout(
-        sheetState = modalBottomSheetState,
-        sheetBackgroundColor = if (isSystemInDarkTheme()) DialogBkgDark else DialogBkgLight,
-        scrimColor = Color.Transparent,
-        sheetContent = {
-            Column {
-                FeedbackBottomSheet(modalBottomSheetState, scope, viewModel)
+    ConstraintLayout(
+        modifier = Modifier
+            .fillMaxSize()
+            .statusBarsPadding()
+    ) {
+        val (progressBar, pager, navigation) = createRefs()
+
+        OverallProgress(modifier = Modifier
+            .constrainAs(progressBar) {
+                top.linkTo(parent.top)
             }
-        }) {
+            .padding(start = 10.dp, end = 10.dp), currentProgress, quizList.size)
 
-        ConstraintLayout(
-            modifier = Modifier
-                .fillMaxSize()
-                .statusBarsPadding()
-        ) {
-            val (progressBar, pager, navigation) = createRefs()
+        QuestionAndAnswers(
+            modifier = Modifier.constrainAs(pager) {
+                top.linkTo(progressBar.bottom, margin = 10.dp)
+                bottom.linkTo(navigation.top)
+                height = Dimension.fillToConstraints
+            },
+            quizList,
+            pagerState,
+            viewModel
+        )
 
-            OverallProgress(modifier = Modifier
-                .constrainAs(progressBar) {
-                    top.linkTo(parent.top)
-                }
-                .padding(start = 10.dp, end = 10.dp), currentProgress, quizList.size)
-
-            QuestionAndAnswers(
-                modifier = Modifier.constrainAs(pager) {
-                    top.linkTo(progressBar.bottom, margin = 10.dp)
-                    bottom.linkTo(navigation.top)
-                    height = Dimension.fillToConstraints
-                },
-                quizList,
-                pagerState,
-                viewModel
-            )
-
-            BottomBar(
-                navigation,
-                pager,
-                pagerState,
-                quizList,
-                navigator,
-                viewModel,
-                modalBottomSheetState
-            )
-        }
-
+        BottomBar(
+            navigation,
+            pager,
+            pagerState,
+            quizList,
+            navigator,
+            viewModel,
+            feedbackSheet
+        )
     }
 }
 

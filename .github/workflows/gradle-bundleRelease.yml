@@ -35,6 +35,7 @@ jobs:
           KEYSTORE_ALIAS: ${{ secrets.KEYSTORE_ALIAS }}
           KEYSTORE_PRIVATE_KEY: ${{ secrets.KEYSTORE_PRIVATE_KEY }}
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          QUIZ_API_KEY: ${{ secrets.QUIZ_API_KEY }}
       - name: 'Upload artifacts'
         uses: actions/upload-artifact@v3
         with:
