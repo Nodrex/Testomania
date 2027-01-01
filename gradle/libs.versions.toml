@@ -11,9 +11,6 @@ hilt = "2.61"
 destinations = "2.3.0"
 
 [libraries]
-room-runtime = "androidx.room:room-runtime:2.8.4"
-room-ktx = "androidx.room:room-ktx:2.8.4"
-room-compiler = "androidx.room:room-compiler:2.8.4"
 kiwi-icons = "kiwi.orbit.compose:icons:0.39.0"
 kiwi-ui = "kiwi.orbit.compose:ui:0.39.0"
 kiwi-illustrations = "kiwi.orbit.compose:illustrations:0.39.0"

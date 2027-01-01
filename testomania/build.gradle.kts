@@ -107,8 +107,6 @@ dependencies {
     implementation(libs.bundles.retrofit)
     implementation(libs.bundles.moshi)
     implementation(libs.bundles.coroutines)
-    implementation(libs.room.runtime)
-    implementation(libs.room.ktx)
 
     implementation(libs.firebase.analytics.ktx)
 
@@ -118,7 +116,6 @@ dependencies {
     debugImplementation(libs.bundles.debug.tools)
 
     ksp(libs.moshi.codegen)
-    ksp(libs.room.compiler)
     ksp(libs.google.hilt.androidCompiler)
     kspTest(libs.google.hilt.androidCompiler)
     ksp(libs.google.hilt.compiler)

@@ -14,7 +14,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.ui.layout.ContentScale
 import androidx.constraintlayout.compose.ConstraintLayout
+import coil.compose.AsyncImage
 import androidx.constraintlayout.compose.Dimension
 import androidx.core.content.res.ResourcesCompat.ID_NULL
 import com.earth.testomania.common.custom_ui_components.AppModalSheet
@@ -23,6 +25,7 @@ import com.earth.testomania.common.model.QuizUIState
 import com.earth.testomania.quiz_categories.viewmodel.DestinationViewModel
 import com.earth.testomania.quiz_screen.*
 import com.earth.testomania.quiz_screen.ui_components.BottomBar
+import com.earth.testomania.quiz_screen.ui_components.ExplanationBottomSheet
 import com.earth.testomania.quiz_screen.ui_components.FeedbackBottomSheet
 import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.annotation.RootGraph
@@ -78,6 +81,12 @@ private fun CreateQuizScreen(
         FeedbackBottomSheet(feedbackSheet, viewModel)
     }
 
+    val explanationSheet = rememberSheetController()
+
+    AppModalSheet(explanationSheet) {
+        ExplanationBottomSheet(quizList[pagerState.currentPage].quiz.explanation)
+    }
+
     ConstraintLayout(
         modifier = Modifier
             .fillMaxSize()
@@ -109,7 +118,8 @@ private fun CreateQuizScreen(
             quizList,
             navigator,
             viewModel,
-            feedbackSheet
+            feedbackSheet,
+            explanationSheet
         )
     }
 }
@@ -145,7 +155,17 @@ private fun QuestionAndAnswers(
                     },
                 contentAlignment = Alignment.Center
             ) {
-                if (maxHeight > 100.dp) {
+                val image = quizList[pageIndex].quiz.image
+                if (image.isNotEmpty()) {
+                    AsyncImage(
+                        model = image,
+                        contentDescription = null,
+                        contentScale = ContentScale.Fit,
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(horizontal = 10.dp),
+                    )
+                } else if (maxHeight > 100.dp && quizList[pageIndex].quiz.showCategoryIllustration) {
                     CategoryIllustration(category = quizList[pageIndex].quiz.category)
                 }
             }
