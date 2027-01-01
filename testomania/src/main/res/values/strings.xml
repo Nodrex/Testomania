@@ -1,9 +1,71 @@
 <resources>
     <string name="app_name">Testomania</string>
-    <string name="general_skills_tests">უნარები (მათემატიკური)</string>
-    <string name="driving_license_tests">მართვის მოწმობა</string>
-    <string name="technical_tests">ინფორმაციული ტექნოლოგიები</string>
+    <string name="general_skills_tests_short_name">Skills</string>
+    <string name="general_skills_tests">Skills (Math)</string>
+    <string name="driving_license_tests">Driving licence</string>
+    <string name="about">About</string>
+    <string name="search_tests">Search tests</string>
+    <string name="no_tests_found">No tests found</string>
+    <string name="technical_tests">Informational technologies</string>
     <string name="title_name">Testomania</string>
     <string name="error_load">Was not able to load tests, please try again later</string>
     <string name="error_generic">Some Error occurred, please try again later</string>
+    <string name="about_app">This App\'s main purpose is to demonstrate code excellence for Android with
+        clean architecture and modern latest libraries and components.
+        On the other hand, this App is useful to pass time while learning new things.
+        App\'s code is open source and everyone can contribute, add his own category, fix bugs, or add features.
+        \nOur ideology is that all the controls should be as below as possible in the thumb-reaching range space
+        and all the information should be on the upper side of the screen, to avoid hand shifting while using the App,
+        so this will explain our UI decisions :D and we will try to follow this ideology as much as possible.
+    \nEnjoy and for more information see App on Github:</string>
+    <string name="app_github_url">https://github.com/Nodrex/Testomania</string>
+    <string name="creator_developers">Creator Developers:</string>
+    <string name="navigation_finish">Finish</string>
+    <string name="feedback">Feedback</string>
+    <string name="help">Help</string>
+    <string name="navigation_next">Next/Skip</string>
+    <string name="coming_soon">Coming soon...</string>
+    <string name="dismiss">Dismiss</string>
+    <string name="select_category_title">Select category</string>
+    <string name="install_browser">Pleas install at least browser to open %1$s</string>
+    <string name="linkedin">LinkedIn</string>
+    <string name="github">Github</string>
+    <string name="check_your_connection">You\'re offline, please check your connection</string>
+    <string name="books">Books</string>
+    <string name="music">Music</string>
+    <string name="tv">TV</string>
+    <string name="animals">Animals</string>
+    <string name="art">Art</string>
+    <string name="board_games">Board Games</string>
+    <string name="celebrities">Celebrities</string>
+    <string name="comics">Comics</string>
+    <string name="gadgets">Gadgets</string>
+    <string name="geography">Geography</string>
+    <string name="history">History</string>
+    <string name="math">Math</string>
+    <string name="movies">Movies</string>
+    <string name="mythology">Mythology</string>
+    <string name="nature">Nature</string>
+    <string name="politics">Politics</string>
+    <string name="sports">Sports</string>
+    <string name="vehicles">Vehicles</string>
+    <string name="video_games">Video Games</string>
+    <string name="linux">Linux</string>
+    <string name="devops">Devops</string>
+    <string name="docker">Docker</string>
+    <string name="html">HTML</string>
+    <string name="my_sql">MySQL</string>
+    <string name="php">PHP</string>
+    <string name="programing">Programing</string>
+    <string name="sql">SQL</string>
+    <string name="anime_manga">Anime Manga</string>
+    <string name="computers">Computers</string>
+    <string name="general_knowledge">General Knowledge</string>
+    <string name="music_and_theater">Music and Theater</string>
+    <string name="javascript">JavaScript</string>
+    <string name="wordpress">Wordpress</string>
+    <string name="kubernetes">Kubernetes</string>
+    <string name="feedback_prompt">We utilize third-party services to load quizzes, which means we may not have full knowledge of all the quizzes.
+        We appreciate your feedback on the quizzes, including if you find them inappropriate, incorrect, or if you have any other information you would like to share.
+    </string>
 </resources>
