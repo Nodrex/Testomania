@@ -17,6 +17,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.earth.testomania.R
+import com.earth.testomania.common.custom_ui_components.AppTopBar
 import com.earth.testomania.common.data.Developer
 import com.earth.testomania.common.data.developers
 import com.earth.testomania.common.log
@@ -33,12 +34,11 @@ const val ABOUT_ROUT = "about"
 @Composable
 fun AboutScreen(navigator: DestinationsNavigator) {
     Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
-        Icon(
-            modifier = Modifier
-                .padding(16.dp)
-                .clickable { navigator.popBackStack() },
-            painter = painterResource(id = kiwi.orbit.compose.icons.R.drawable.ic_orbit_chevron_backward),
-            contentDescription = stringResource(R.string.back),
+        AppTopBar(
+            title = stringResource(R.string.about),
+            icon = kiwi.orbit.compose.icons.R.drawable.ic_orbit_chevron_backward,
+            iconDescription = stringResource(R.string.back),
+            onIconClick = { navigator.popBackStack() },
         )
         AboutContent()
     }

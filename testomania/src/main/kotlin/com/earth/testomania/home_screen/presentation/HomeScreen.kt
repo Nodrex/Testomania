@@ -19,6 +19,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.earth.testomania.R
+import com.earth.testomania.common.custom_ui_components.AppTopBar
 import com.earth.testomania.home_screen.presentation.ui_components.GridWithItems
 import com.earth.testomania.home_screen.presentation.ui_components.NetworkStateManager
 import com.ramcosta.composedestinations.annotation.Destination
@@ -54,49 +55,17 @@ fun HomeScreen(
     ModalNavigationDrawer(
         drawerState = drawerState,
         drawerContent = {
-            ModalDrawerSheet {
-                Spacer(Modifier.height(24.dp))
-                NavigationDrawerItem(
-                    label = { kiwi.orbit.compose.ui.controls.Text(stringResource(R.string.all_tests)) },
-                    icon = { Icon(painter = painterResource(kiwi.orbit.compose.icons.R.drawable.ic_orbit_grid), contentDescription = null) },
-                    selected = viewModel.category == HomeCategory.All,
-                    onClick = {
-                        viewModel.selectCategory(HomeCategory.All)
-                        scope.launch { drawerState.close() }
-                    },
-                    modifier = Modifier.padding(horizontal = 12.dp),
-                )
-                NavigationDrawerItem(
-                    label = { kiwi.orbit.compose.ui.controls.Text(stringResource(R.string.driving_license_tests)) },
-                    icon = { Icon(painter = painterResource(R.drawable.ic_driver_license), contentDescription = null, tint = Color.Unspecified) },
-                    selected = viewModel.category == HomeCategory.DrivingLicence,
-                    onClick = {
-                        viewModel.selectCategory(HomeCategory.DrivingLicence)
-                        scope.launch { drawerState.close() }
-                    },
-                    modifier = Modifier.padding(horizontal = 12.dp),
-                )
-                NavigationDrawerItem(
-                    label = { kiwi.orbit.compose.ui.controls.Text(stringResource(R.string.general_tests)) },
-                    icon = { Icon(painter = painterResource(R.drawable.knowelage), contentDescription = null, tint = Color.Unspecified) },
-                    selected = viewModel.category == HomeCategory.General,
-                    onClick = {
-                        viewModel.selectCategory(HomeCategory.General)
-                        scope.launch { drawerState.close() }
-                    },
-                    modifier = Modifier.padding(horizontal = 12.dp),
-                )
-                NavigationDrawerItem(
-                    label = { kiwi.orbit.compose.ui.controls.Text(stringResource(R.string.about)) },
-                    icon = { Icon(painter = painterResource(kiwi.orbit.compose.icons.R.drawable.ic_orbit_information_circle), contentDescription = null) },
-                    selected = false,
-                    onClick = {
-                        scope.launch { drawerState.close() }
-                        navigator?.navigate(AboutDestination)
-                    },
-                    modifier = Modifier.padding(horizontal = 12.dp),
-                )
-            }
+            HomeDrawerContent(
+                selected = viewModel.category,
+                onCategoryClick = {
+                    viewModel.selectCategory(it)
+                    scope.launch { drawerState.close() }
+                },
+                onAboutClick = {
+                    scope.launch { drawerState.close() }
+                    navigator?.navigate(AboutDestination)
+                },
+            )
         },
     ) {
         Column(
@@ -104,9 +73,11 @@ fun HomeScreen(
                 .fillMaxSize()
                 .statusBarsPadding()
         ) {
-            HomeTopBar(
+            AppTopBar(
                 title = stringResource(R.string.app_name),
-                onMenuClick = { scope.launch { drawerState.open() } },
+                icon = kiwi.orbit.compose.icons.R.drawable.ic_orbit_menu_hamburger,
+                iconDescription = stringResource(R.string.menu),
+                onIconClick = { scope.launch { drawerState.open() } },
             )
 
             Box(modifier = Modifier.weight(1f)) {
@@ -129,35 +100,4 @@ fun HomeScreen(
     }
 
     NetworkStateManager(viewModel.networkObserver)
-}
-
-@Composable
-private fun HomeTopBar(title: String, onMenuClick: () -> Unit) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(56.dp)
-            .padding(horizontal = 4.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Box(
-            modifier = Modifier
-                .size(48.dp)
-                .clip(CircleShape)
-                .clickable(role = Role.Button, onClick = onMenuClick),
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(
-                painter = painterResource(kiwi.orbit.compose.icons.R.drawable.ic_orbit_menu_hamburger),
-                contentDescription = stringResource(R.string.menu),
-            )
-        }
-        Text(
-            text = title,
-            style = OrbitTheme.typography.title3,
-            modifier = Modifier
-                .padding(start = 8.dp)
-                .semantics { heading() },
-        )
-    }
 }

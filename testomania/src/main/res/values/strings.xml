@@ -7,6 +7,12 @@
     <string name="driving_license_coming_soon">Other categories are coming soon</string>
     <string name="general_tests">General tests</string>
     <string name="all_tests">All</string>
+    <string name="drawer_tagline">Test your knowledge, one question at a time</string>
+    <string name="drawer_section_categories">Categories</string>
+    <string name="drawer_section_app">App</string>
+    <string name="tech_tests">Tech tests</string>
+    <string name="drawer_badge_soon">Soon</string>
+    <string name="version">Version %1$s</string>
     <string name="menu">Menu</string>
     <string name="back">Back</string>
     <string name="about">About</string>
