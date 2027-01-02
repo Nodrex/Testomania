@@ -17,22 +17,35 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.earth.testomania.R
-import com.earth.testomania.common.custom_ui_components.DialogCloseAngle
-import com.earth.testomania.common.custom_ui_components.SheetController
+import com.earth.testomania.common.custom_ui_components.AppTopBar
 import com.earth.testomania.common.data.Developer
 import com.earth.testomania.common.data.developers
 import com.earth.testomania.common.log
 import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.annotation.RootGraph
+import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import kiwi.orbit.compose.ui.controls.ChoiceTile
 import kiwi.orbit.compose.ui.controls.Icon
 import kiwi.orbit.compose.ui.controls.Text
 
-const val ABOUT_ROUT = "home/about"
+const val ABOUT_ROUT = "about"
 
 @Destination<RootGraph>(route = ABOUT_ROUT)
 @Composable
-fun AboutBottomSheet(sheetController: SheetController) {
+fun AboutScreen(navigator: DestinationsNavigator) {
+    Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
+        AppTopBar(
+            title = stringResource(R.string.about),
+            icon = kiwi.orbit.compose.icons.R.drawable.ic_orbit_chevron_backward,
+            iconDescription = stringResource(R.string.back),
+            onIconClick = { navigator.popBackStack() },
+        )
+        AboutContent()
+    }
+}
+
+@Composable
+private fun AboutContent() {
     val context = LocalContext.current
     val appGithubUrl = stringResource(id = R.string.app_github_url)
 
@@ -76,8 +89,6 @@ fun AboutBottomSheet(sheetController: SheetController) {
         developers.forEach {
             AboutDeveloper(it)
         }
-
-        DialogCloseAngle(sheetController)
     }
 }
 
