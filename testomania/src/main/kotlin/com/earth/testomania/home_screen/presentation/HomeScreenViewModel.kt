@@ -196,6 +196,11 @@ class HomeScreenViewModel @Inject constructor(
             icon = R.drawable.video_games,
             destination = HomeVideoGamesDestination
         ),
+        HomeDestinationItem(
+            name = R.string.driving_license_tests,
+            icon = R.drawable.ic_driver_license,
+            destination = HomeDrivingLicenceDestination
+        ),
     )
 
 }

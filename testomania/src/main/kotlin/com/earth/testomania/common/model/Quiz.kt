@@ -15,6 +15,7 @@ data class Quiz(
     val image: String = "",
     val category: String = "",
     val explanation: String = "",
+    val showCategoryIllustration: Boolean = true,
     val answers: List<Answer> = emptyList(),
 ) : Parcelable {
     val correctAnswerCount: Int get() = answers.count { it.isCorrect }

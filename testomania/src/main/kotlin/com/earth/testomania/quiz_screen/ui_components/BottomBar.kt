@@ -38,7 +38,8 @@ fun ConstraintLayoutScope.BottomBar(
     quizList: List<QuizUIState>,
     navigator: DestinationsNavigator,
     viewModel: DestinationViewModel,
-    feedbackSheet: SheetController
+    feedbackSheet: SheetController,
+    explanationSheet: SheetController,
 ) {
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
@@ -64,6 +65,11 @@ fun ConstraintLayoutScope.BottomBar(
                         )
                     )
                 )
+            }
+            if (quizList.getOrNull(pagerState.currentPage)?.quiz?.explanation?.isNotBlank() == true) {
+                BottomBarItem(R.string.explanation, R.drawable.ic_outline_info) {
+                    explanationSheet.show()
+                }
             }
             BottomBarItem(R.string.feedback, R.drawable.ic_feedback) {
                 feedbackSheet.show()
