@@ -3,6 +3,12 @@
     <string name="general_skills_tests_short_name">Skills</string>
     <string name="general_skills_tests">Skills (Math)</string>
     <string name="driving_license_tests">Driving licence</string>
+    <string name="driving_license_category_a">A, A1</string>
+    <string name="driving_license_coming_soon">Other categories are coming soon</string>
+    <string name="general_tests">General tests</string>
+    <string name="all_tests">All</string>
+    <string name="menu">Menu</string>
+    <string name="back">Back</string>
     <string name="about">About</string>
     <string name="search_tests">Search tests</string>
     <string name="no_tests_found">No tests found</string>

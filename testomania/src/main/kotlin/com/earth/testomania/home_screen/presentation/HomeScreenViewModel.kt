@@ -1,5 +1,9 @@
 package com.earth.testomania.home_screen.presentation
 
+import androidx.annotation.StringRes
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import com.earth.testomania.R
 import com.earth.testomania.common.networking.NetworkConnectivityObserver
@@ -13,12 +17,7 @@ class HomeScreenViewModel @Inject constructor(
     val networkObserver: NetworkConnectivityObserver,
 ) : ViewModel() {
 
-    val destinations = listOf(
-        HomeDestinationItem(
-            name = R.string.about,
-            icon = R.drawable.about,
-            destination = HomeAboutDestination
-        ),
+    val generalDestinations = listOf(
         //TODO commenting temporarily, while we fix bug to show correct category on result screen
         //not to delay app release further
         /*HomeDestinationItem(
@@ -26,6 +25,8 @@ class HomeScreenViewModel @Inject constructor(
             icon = R.drawable.it,
             destination = HomeInformationalTechnologiesDestination
         ),*/
+        // TODO temporarily disabled IT tests (Linux ... SQL); re-enable by uncommenting
+        /*
         HomeDestinationItem(
             name = R.string.linux,
             icon = R.drawable.linux,
@@ -81,6 +82,7 @@ class HomeScreenViewModel @Inject constructor(
             icon = R.drawable.database,
             destination = HomeSQLDestination
         ),
+        */
         HomeDestinationItem(
             name = R.string.anime_manga,
             icon = R.drawable.anime,
@@ -196,11 +198,39 @@ class HomeScreenViewModel @Inject constructor(
             icon = R.drawable.video_games,
             destination = HomeVideoGamesDestination
         ),
+    )
+
+    val drivingLicenceDestinations = listOf(
         HomeDestinationItem(
-            name = R.string.driving_license_tests,
+            name = R.string.driving_license_category_a,
             icon = R.drawable.ic_driver_license,
             destination = HomeDrivingLicenceDestination
         ),
+        HomeDestinationItem(
+            name = R.string.driving_license_coming_soon,
+            icon = R.drawable.ic_driver_license,
+        ),
     )
 
+    var category by mutableStateOf(HomeCategory.All)
+        private set
+
+    val sections: List<HomeSection>
+        get() {
+            val driving = HomeSection(R.string.driving_license_tests, drivingLicenceDestinations)
+            val general = HomeSection(R.string.general_tests, generalDestinations)
+            return when (category) {
+                HomeCategory.All -> listOf(driving, general)
+                HomeCategory.DrivingLicence -> listOf(driving)
+                HomeCategory.General -> listOf(general)
+            }
+        }
+
+    fun selectCategory(value: HomeCategory) {
+        category = value
+    }
 }
+
+enum class HomeCategory { All, DrivingLicence, General }
+
+data class HomeSection(@StringRes val title: Int, val items: List<HomeDestinationItem>)

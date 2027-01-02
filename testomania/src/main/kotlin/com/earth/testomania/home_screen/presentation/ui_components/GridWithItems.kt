@@ -14,13 +14,15 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.earth.testomania.R
-import com.earth.testomania.common.custom_ui_components.SheetController
 import com.earth.testomania.common.custom_ui_components.showToast
 import com.earth.testomania.common.networking.ConnectivityObserver
 import com.earth.testomania.common.networking.NetworkConnectivityObserver
 import com.earth.testomania.home_screen.domain.model.HomeDestinationItem
 import com.earth.testomania.home_screen.presentation.HomeScreenViewModel
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import kiwi.orbit.compose.ui.OrbitTheme
 import kiwi.orbit.compose.ui.controls.Icon
 import kiwi.orbit.compose.ui.controls.SurfaceCard
 import kiwi.orbit.compose.ui.controls.TextField
@@ -34,16 +36,19 @@ fun GridWithItems(
     viewModel: HomeScreenViewModel,
     navigator: DestinationsNavigator?,
     toastHostState: ToastHostState,
-    aboutSheet: SheetController,
     halfScreenHeight: Dp,
 ) {
     val contentPadding = 20.dp
 
     var query by rememberSaveable { mutableStateOf("") }
-    val names = viewModel.destinations.map { stringResource(it.name) }
-    val destinations = viewModel.destinations.filterIndexed { index, _ ->
-        names[index].contains(query.trim(), ignoreCase = true)
-    }
+    val sections = viewModel.sections.map { section ->
+        val trimmed = query.trim()
+        val items = section.items.filter {
+            stringResource(it.name).contains(trimmed, ignoreCase = true)
+        }
+        section.copy(items = items)
+    }.filter { it.items.isNotEmpty() }
+    val lastItem = sections.lastOrNull()?.items?.lastOrNull()
 
     LazyVerticalGrid(
         modifier = modifier,
@@ -69,7 +74,7 @@ fun GridWithItems(
             )
         }
 
-        if (destinations.isEmpty()) {
+        if (sections.isEmpty()) {
             header(key = "no_results") {
                 Text(
                     text = stringResource(R.string.no_tests_found),
@@ -79,16 +84,23 @@ fun GridWithItems(
             }
         }
 
-        items(destinations.size, key = { destinations[it].name }) { index ->
-            val item = destinations[index]
-            CardButton(
-                item,
-                navigator,
-                toastHostState,
-                aboutSheet,
-                viewModel.networkObserver,
-                index == destinations.lastIndex
-            )
+        sections.forEach { section ->
+            header(key = "title_${section.title}") {
+                Text(
+                    text = stringResource(section.title),
+                    style = OrbitTheme.typography.title3,
+                    modifier = Modifier.semantics { heading() },
+                )
+            }
+            items(section.items, key = { it.name }) { item ->
+                CardButton(
+                    item,
+                    navigator,
+                    toastHostState,
+                    viewModel.networkObserver,
+                    item == lastItem
+                )
+            }
         }
     }
 }
@@ -98,7 +110,6 @@ fun CardButton(
     destinationInfo: HomeDestinationItem,
     navigator: DestinationsNavigator? = null,
     toastHostState: ToastHostState,
-    aboutSheet: SheetController,
     networkConnectivityObserver: NetworkConnectivityObserver,
     addBottomPadding: Boolean
 ) {
@@ -122,17 +133,13 @@ fun CardButton(
         shape = RoundedCornerShape(10.dp),
         enabled = true,
         onClick = {
+            val destination = destinationInfo.destination ?: return@SurfaceCard
             if (status == ConnectivityObserver.ConnectionState.Unavailable) {
                 showToast(toastHostState, infoText, dismissText)
                 return@SurfaceCard
             }
 
-            when (destinationInfo.destination?.route) {
-                ABOUT_ROUT -> {
-                    aboutSheet.show()
-                }
-                else -> navigator?.navigate(destinationInfo.destination ?: return@SurfaceCard)
-            }
+            navigator?.navigate(destination)
         }) {
         Column(
             Modifier
